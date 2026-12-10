@@ -48,7 +48,7 @@
     "base": "Sauce tomate cuisinée, mozzarella fior di latte, prosciutto cotto (jambon cuit)",
     "tags": [],
     "available": true,
-    "featured": false
+    "featured": true
   },
   {
     "id": "genovese",
@@ -178,7 +178,7 @@
     "image": "/images/pizzas/savoyarde.jpg",
     "tags": [],
     "available": true,
-    "featured": true
+    "featured": false
   },
   {
     "id": "bresaola",
