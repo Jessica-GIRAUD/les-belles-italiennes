@@ -48,7 +48,7 @@
     "base": "Sauce tomate cuisinée, mozzarella fior di latte, prosciutto cotto (jambon cuit)",
     "tags": [],
     "available": true,
-    "featured": true
+    "featured": false
   },
   {
     "id": "genovese",
@@ -60,7 +60,7 @@
     "image": "/images/pizzas/genovese.jpg",
     "tags": [],
     "available": true,
-    "featured": false
+    "featured": true
   },
   {
     "id": "vegetariana",
