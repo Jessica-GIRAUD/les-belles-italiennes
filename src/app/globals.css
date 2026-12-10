@@ -2,10 +2,11 @@
 
 @theme {
   /* Palette : farine, basilic, tomate — lumineuse et fraîche */
-  --color-cream: #fbf7ef;
+  /* Fond repris de l'ancien site (blanc rosé). Ancienne valeur : #fbf7ef. */
+  --color-cream: #f0e8e8;
   --color-paper: #fffdf8;
-  --color-flour: #f4eee1;
-  --color-line: #e8e0cf;
+  --color-flour: #e9dfdc;
+  --color-line: #e2d5d3;
   --color-ink: #1d1b17;
   --color-muted: #6b6458;
 
@@ -53,7 +54,8 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: calc(var(--header-h) + 4rem);
+    /* Les ancres s'arrêtent juste sous l'en-tête collant. */
+    scroll-padding-top: calc(var(--header-h) + 1.5rem);
     -webkit-tap-highlight-color: transparent;
   }
 

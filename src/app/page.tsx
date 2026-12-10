@@ -12,6 +12,7 @@ import {
 } from "@/components/site/sections";
 import { SiteHeader } from "@/components/site/site-header";
 import { getSiteContent } from "@/lib/content";
+import { mapsUrl } from "@/lib/format";
 
 export default async function HomePage() {
   const { pizzas, carte, infos, annonces } = await getSiteContent();
@@ -56,8 +57,14 @@ export default async function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <AnnouncementBar annonces={annonces} />
-      <SiteHeader name={infos.name} phone={infos.phone} hours={infos.hours} />
+      <AnnouncementBar annonces={annonces} closures={infos.closures} />
+      <SiteHeader
+        name={infos.name}
+        phone={infos.phone}
+        hours={infos.hours}
+        closures={infos.closures}
+        mapsHref={mapsUrl(infos.address)}
+      />
       <main>
         <Hero infos={infos} hero={heroPizza} />
         <IngredientMarquee />

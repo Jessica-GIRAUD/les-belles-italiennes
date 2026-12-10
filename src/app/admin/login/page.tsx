@@ -21,7 +21,7 @@ export default function LoginPage() {
       <div className="flex items-center justify-center px-6 py-16">
         <div className="w-full max-w-sm">
           <Image src="/images/logo.png" alt="" width={72} height={72} className="size-18 rounded-full shadow-md" />
-          <h1 className="mt-8 font-display text-4xl font-medium text-basil-900">Espace gérant</h1>
+          <h1 className="mt-8 font-script text-5xl text-basil-900">Espace gérant</h1>
           <p className="mt-2 text-muted">Gérez la carte, les horaires et les annonces du site.</p>
           <LoginForm />
           <Link href="/" className="mt-10 inline-block text-sm font-semibold text-basil-700 hover:underline">

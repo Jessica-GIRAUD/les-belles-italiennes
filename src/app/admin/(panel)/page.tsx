@@ -26,7 +26,7 @@ export default async function AdminHome() {
   return (
     <>
       <p className="eyebrow">Buongiorno !</p>
-      <h1 className="mt-2 font-display text-4xl font-medium text-basil-900 sm:text-5xl">
+      <h1 className="mt-2 font-script text-5xl leading-tight text-basil-900 sm:text-6xl">
         Que voulez-vous mettre à jour&nbsp;?
       </h1>
 
@@ -60,7 +60,7 @@ export default async function AdminHome() {
         </Link>
 
         <div className="rounded-3xl border border-line bg-paper p-6">
-          <p className="font-display text-xl text-basil-900">Raccourcis</p>
+          <h2 className="font-script text-3xl text-basil-900">Raccourcis</h2>
           <ul className="mt-4 divide-y divide-line">
             {[
               { href: "/admin/pizzas", text: "Marquer une pizza épuisée ce soir" },

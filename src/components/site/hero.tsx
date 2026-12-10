@@ -2,7 +2,6 @@ import { ArrowDown, Flame, Leaf, Phone, Wheat } from "lucide-react";
 import Image from "next/image";
 import type { Infos, Pizza } from "@/lib/content/schema";
 import { formatPhone, formatPrice, phoneHref } from "@/lib/format";
-import { OpenStatus } from "./open-status";
 
 const PROOFS = [
   { Icon: Wheat, title: "48 h de maturation", text: "Pâte maison, farine italienne" },
@@ -65,7 +64,6 @@ export function Hero({ infos, hero }: { infos: Infos; hero?: Pizza }) {
               <ArrowDown className="size-4" aria-hidden />
             </a>
           </div>
-          <OpenStatus hours={infos.hours} className="mt-5" />
 
           <ul className="mt-12 grid gap-5 border-t border-line pt-8 sm:grid-cols-3">
             {PROOFS.map(({ Icon, title, text }) => (

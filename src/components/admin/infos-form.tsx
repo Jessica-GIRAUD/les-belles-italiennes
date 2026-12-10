@@ -1,12 +1,12 @@
 "use client";
 
-import { Copy, Plus, X } from "lucide-react";
+import { CalendarOff, Copy, Plus, X } from "lucide-react";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
 import { saveInfos } from "@/app/admin/actions";
-import type { DayHours, Infos } from "@/lib/content/schema";
-import { DAY_NAMES, sortWeek } from "@/lib/hours";
-import { cn } from "@/lib/format";
+import type { Closure, DayHours, Infos } from "@/lib/content/schema";
+import { addDays, CLOSURE_BANNER_LEAD_DAYS, closureBannerMessage, DAY_NAMES, sortWeek } from "@/lib/hours";
+import { cn, uniqueId } from "@/lib/format";
 import { SaveBar } from "./save-bar";
 import { Card, Field, Input, PageHeader, Switch, Textarea } from "./ui";
 
@@ -92,6 +92,48 @@ export function InfosForm({ infos }: { infos: Infos }) {
                 </div>
               );
             })}
+          </div>
+        </Card>
+
+        <Card
+          title="Fermetures exceptionnelles"
+          description={`Congés, fermeture annuelle… Pendant ces périodes, le site affiche « Fermé ». Le bandeau apparaît tout seul ${CLOSURE_BANNER_LEAD_DAYS} jours avant.`}
+        >
+          <div className="space-y-4">
+            {values.closures.length === 0 && (
+              <p className="flex items-center gap-2 text-sm text-muted">
+                <CalendarOff className="size-4" aria-hidden /> Aucune fermeture prévue.
+              </p>
+            )}
+            {values.closures.map((c, i) => (
+              <ClosureEditor
+                key={c.id}
+                closure={c}
+                errors={errors}
+                index={i}
+                onChange={(next) => update({ closures: values.closures.map((x, j) => (j === i ? next : x)) })}
+                onRemove={() => update({ closures: values.closures.filter((_, j) => j !== i) })}
+              />
+            ))}
+            <button
+              type="button"
+              onClick={() =>
+                update({
+                  closures: [
+                    ...values.closures,
+                    {
+                      id: uniqueId(`fermeture-${Date.now()}`, values.closures.map((x) => x.id)),
+                      label: "Fermeture annuelle",
+                      startsAt: "",
+                      banner: true,
+                    },
+                  ],
+                })
+              }
+              className="btn btn-ghost min-h-9"
+            >
+              <Plus className="size-4" aria-hidden /> Ajouter une fermeture
+            </button>
           </div>
         </Card>
 
@@ -189,5 +231,69 @@ export function InfosForm({ infos }: { infos: Infos }) {
         }}
       />
     </form>
+  );
+}
+
+function ClosureEditor({
+  closure,
+  index,
+  errors,
+  onChange,
+  onRemove,
+}: {
+  closure: Closure;
+  index: number;
+  errors: Record<string, string>;
+  onChange: (next: Closure) => void;
+  onRemove: () => void;
+}) {
+  const date = closure.startsAt.slice(0, 10);
+  const time = closure.startsAt.slice(11) || "00:00";
+  const err = (k: string) => errors[`closures.${index}.${k}`];
+  const setStart = (d: string, t: string) => onChange({ ...closure, startsAt: d ? `${d}T${t || "00:00"}` : "" });
+
+  // Aperçu du bandeau tel qu'il s'affichera avant la fermeture.
+  const preview =
+    date && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(closure.startsAt)
+      ? closureBannerMessage({ ...closure, banner: true }, new Date(`${addDays(date, -1)}T12:00:00Z`))
+      : null;
+
+  return (
+    <div className="rounded-2xl bg-white p-4 ring-1 ring-line">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field label="Motif" error={err("label")} className="sm:col-span-2">
+          {(id) => (
+            <Input id={id} value={closure.label} maxLength={40} onChange={(e) => onChange({ ...closure, label: e.target.value })} placeholder="Fermeture annuelle" />
+          )}
+        </Field>
+        <Field label="Fermé à partir du" hint="L'heure permet de fermer après le service (ex. 21 h)." error={err("startsAt")}>
+          {(id, d) => (
+            <div className="flex gap-2">
+              <Input id={id} aria-describedby={d} type="date" value={date} onChange={(e) => setStart(e.target.value, time)} />
+              <Input type="time" aria-label="Heure de début" value={time} onChange={(e) => setStart(date, e.target.value)} className="w-32" />
+            </div>
+          )}
+        </Field>
+        <Field label="Réouverture le (facultatif)" hint="Laissez vide si la date n'est pas encore connue." error={err("reopensOn")}>
+          {(id, d) => (
+            <Input id={id} aria-describedby={d} type="date" min={date || undefined} value={closure.reopensOn ?? ""} onChange={(e) => onChange({ ...closure, reopensOn: e.target.value })} />
+          )}
+        </Field>
+      </div>
+      <div className="mt-4 flex flex-wrap items-start justify-between gap-4">
+        <Switch
+          checked={closure.banner}
+          onChange={(v) => onChange({ ...closure, banner: v })}
+          label="Bandeau sur le site"
+          description={`Affiché automatiquement ${CLOSURE_BANNER_LEAD_DAYS} jours avant et pendant la fermeture.`}
+        />
+        <button type="button" onClick={onRemove} className="text-sm font-semibold text-tomato-600 hover:underline">
+          Supprimer
+        </button>
+      </div>
+      {preview && closure.banner && (
+        <p className="mt-4 rounded-xl bg-tomato-500 px-4 py-2.5 text-center text-sm font-medium text-white">{preview}</p>
+      )}
+    </div>
   );
 }

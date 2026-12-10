@@ -132,6 +132,31 @@ const url = z.preprocess(
   z.string().trim().url("Lien invalide.").optional(),
 );
 
+/**
+ * Fermeture exceptionnelle (congés, fermeture annuelle…).
+ * Fermé à partir de `startsAt` (heure de Paris) jusqu'au jour `reopensOn` exclu.
+ * Sans `reopensOn` : fermé jusqu'à nouvel ordre.
+ */
+export const closureSchema = z
+  .object({
+    id: z.string().regex(/^[a-z0-9-]+$/),
+    label: requiredText("Le motif", 40),
+    startsAt: z
+      .string()
+      .regex(/^\d{4}-\d{2}-\d{2}T([01]\d|2[0-3]):[0-5]\d$/, "Date et heure de début invalides."),
+    reopensOn: z.preprocess(
+      emptyToUndefined,
+      z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Date de réouverture invalide.").optional(),
+    ),
+    /** Bandeau automatique, 15 jours avant et pendant la fermeture. */
+    banner: z.boolean().default(true),
+  })
+  .refine((c) => !c.reopensOn || c.reopensOn > c.startsAt.slice(0, 10), {
+    message: "La réouverture doit être après le début de la fermeture.",
+    path: ["reopensOn"],
+  });
+export type Closure = z.infer<typeof closureSchema>;
+
 export const infosSchema = z.object({
   name: requiredText("Le nom", 80),
   tagline: text(140),
@@ -155,6 +180,7 @@ export const infosSchema = z.object({
     text: text(800),
     pizzas: z.array(text(60)).max(12),
   }),
+  closures: z.array(closureSchema).max(20).default([]),
 });
 export type Infos = z.infer<typeof infosSchema>;
 

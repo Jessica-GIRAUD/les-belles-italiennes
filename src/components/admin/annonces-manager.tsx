@@ -42,7 +42,7 @@ export function AnnoncesManager({ annonces }: { annonces: Annonce[] }) {
     <>
       <PageHeader
         title="Annonces"
-        description="Un bandeau en haut du site pour prévenir d'une fermeture, d'un événement ou d'une nouveauté. Programmez des dates : il s'affiche et disparaît tout seul."
+        description="Un bandeau en haut du site pour un événement ou une nouveauté. Programmez des dates : il s'affiche et disparaît tout seul. Pour une fermeture (congés, fermeture annuelle), passez plutôt par Infos & horaires : le bandeau et le statut « Fermé » sont alors automatiques."
         action={
           <button type="button" onClick={() => setEditing("new")} className="btn btn-primary">
             <Plus className="size-4" aria-hidden />

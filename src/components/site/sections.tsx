@@ -46,7 +46,7 @@ function SectionHeading({
 
 export function MenuSection({ pizzas, carte }: { pizzas: Pizza[]; carte: Carte }) {
   return (
-    <section id="carte" className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
+    <section id="carte" className="mx-auto max-w-7xl -scroll-mt-22 lg:-scroll-mt-30 px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
       <SectionHeading eyebrow="Notre carte" title={<>Choisissez votre <em className="font-script text-[1.15em] text-tomato-500">belle</em>.</>}>
         Toutes nos pizzas sont cuites au feu de bois. Les ingrédients en{" "}
         <span className="font-semibold text-basil-700">vert</span> sont ajoutés après cuisson, pour garder
@@ -59,7 +59,7 @@ export function MenuSection({ pizzas, carte }: { pizzas: Pizza[]; carte: Carte }
 
       <div className="mt-20 grid gap-5 lg:grid-cols-3">
         <div className="reveal rounded-4xl bg-basil-50 p-7 ring-1 ring-basil-100 lg:col-span-2">
-          <h3 className="font-display text-2xl font-medium text-basil-900">Nos bases, faites maison</h3>
+          <h3 className="font-script text-3xl text-basil-900">Nos bases, faites maison</h3>
           <div className="mt-5 grid gap-5 sm:grid-cols-2">
             {carte.sauces.map((s) => (
               <div key={s.name} className="rounded-3xl bg-paper p-5">
@@ -150,7 +150,7 @@ export function FeaturedPizza({ pizza, phone }: { pizza?: Pizza; phone: string }
 
 export function SpecialsSection({ carte }: { carte: Carte }) {
   return (
-    <section id="sur-commande" className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
+    <section id="sur-commande" className="mx-auto max-w-7xl -scroll-mt-22 lg:-scroll-mt-30 px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <SectionHeading eyebrow="Au gré de vos envies" title="Pour vos grandes tablées">
           Anniversaires, apéros entre amis, fêtes de famille : nos formats à partager.
@@ -211,7 +211,7 @@ const VALUES = [
 
 export function StorySection({ infos }: { infos: Infos }) {
   return (
-    <section id="histoire" className="bg-basil-50 py-24 lg:py-32">
+    <section id="histoire" className="-scroll-mt-22 lg:-scroll-mt-30 bg-basil-50 py-24 lg:py-32">
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
         <div className="reveal grid grid-cols-6 grid-rows-6 gap-4 [aspect-ratio:1/1.05]">
           <div className="relative col-span-4 row-span-4 overflow-hidden rounded-t-[999px] rounded-b-4xl">
@@ -257,7 +257,7 @@ export function StorySection({ infos }: { infos: Infos }) {
 export function KioskSection({ kiosk }: { kiosk: Infos["kiosk"] }) {
   if (!kiosk.enabled) return null;
   return (
-    <section id="kiosque" className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
+    <section id="kiosque" className="mx-auto max-w-7xl -scroll-mt-22 lg:-scroll-mt-30 px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
       <div className="reveal grid items-center gap-10 overflow-hidden rounded-5xl bg-ochre-100 p-6 sm:p-10 lg:grid-cols-[1fr_1.1fr] lg:p-14">
         <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-4xl ring-8 ring-paper/70">
           <Image src="/images/lieu/kiosque.jpg" alt="Le distributeur de pizzas devant la pizzeria" fill sizes="(min-width: 1024px) 24rem, 90vw" className="object-cover" />
@@ -304,10 +304,10 @@ export function VisitSection({ infos }: { infos: Infos }) {
         <div className="reveal rounded-5xl bg-paper p-7 ring-1 ring-line sm:p-10">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h3 className="font-display text-3xl font-medium text-basil-900">Horaires</h3>
-            <OpenStatus hours={infos.hours} />
+            <OpenStatus hours={infos.hours} closures={infos.closures} />
           </div>
           <div className="mt-6">
-            <HoursList hours={infos.hours} />
+            <HoursList hours={infos.hours} closures={infos.closures} />
           </div>
         </div>
 

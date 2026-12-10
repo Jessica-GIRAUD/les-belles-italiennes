@@ -14,13 +14,64 @@
   },
   "orderingNote": "Commandez par téléphone, on vous prépare tout ça au feu de bois.",
   "hours": [
-    { "day": 1, "slots": [] },
-    { "day": 2, "slots": [{ "open": "17:00", "close": "21:00" }] },
-    { "day": 3, "slots": [{ "open": "17:00", "close": "21:00" }] },
-    { "day": 4, "slots": [{ "open": "17:00", "close": "21:00" }] },
-    { "day": 5, "slots": [{ "open": "17:00", "close": "21:30" }] },
-    { "day": 6, "slots": [{ "open": "17:00", "close": "21:30" }] },
-    { "day": 0, "slots": [{ "open": "17:00", "close": "21:00" }] }
+    {
+      "day": 1,
+      "slots": []
+    },
+    {
+      "day": 2,
+      "slots": [
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "slots": [
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "slots": [
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "slots": [
+        {
+          "open": "17:00",
+          "close": "21:30"
+        }
+      ]
+    },
+    {
+      "day": 6,
+      "slots": [
+        {
+          "open": "17:00",
+          "close": "21:30"
+        }
+      ]
+    },
+    {
+      "day": 0,
+      "slots": [
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ]
+    }
   ],
   "story": [
     "Nos pizzas suivent la tradition napolitaine. La pâte est faite maison avec une farine italienne, puis les pâtons maturent au moins 48 heures : c'est ce qui la rend si légère et digeste.",
@@ -31,6 +82,19 @@
     "enabled": true,
     "title": "Le kiosque à pizzas, 24 h/24",
     "text": "Une envie de pizza en dehors de nos horaires ? Notre distributeur, devant la pizzeria, est ouvert 24 h/24 et 7 j/7. Les pizzas sont préparées chaque jour, cuites entièrement au feu de bois, refroidies, emballées et conservées à 4 °C. Il ne reste plus qu'à les réchauffer.",
-    "pizzas": ["Régina", "4 Fromages", "Carbonara", "Savoyarde"]
-  }
+    "pizzas": [
+      "Régina",
+      "4 Fromages",
+      "Carbonara",
+      "Savoyarde"
+    ]
+  },
+  "closures": [
+    {
+      "id": "fermeture-annuelle-2026",
+      "label": "Fermeture annuelle",
+      "startsAt": "2026-12-20T21:00",
+      "banner": true
+    }
+  ]
 }
