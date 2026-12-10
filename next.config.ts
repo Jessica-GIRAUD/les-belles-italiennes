@@ -12,6 +12,11 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
+    // Photos du site (public/images) et photos envoyées depuis l'admin (/media).
+    localPatterns: [
+      { pathname: "/images/**", search: "" },
+      { pathname: "/media/**", search: "" },
+    ],
   },
   turbopack: {
     rules: {

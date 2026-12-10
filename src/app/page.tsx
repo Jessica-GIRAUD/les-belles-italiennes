@@ -17,8 +17,10 @@ export default async function HomePage() {
   const { pizzas, carte, infos, annonces } = await getSiteContent();
 
   const featured = pizzas.find((p) => p.featured);
+  // Choisie dans l'admin (« Photo de l'accueil ») ; repli sur un coup de cœur.
   const heroPizza =
-    pizzas.find((p) => p.available && p.image && p.tags.includes("signature")) ??
+    pizzas.find((p) => p.hero && p.image) ??
+    pizzas.find((p) => p.image && p.tags.includes("signature")) ??
     pizzas.find((p) => p.image);
 
   const jsonLd = {

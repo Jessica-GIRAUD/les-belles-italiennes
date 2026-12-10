@@ -7,7 +7,7 @@ Un seul projet Next.js remplace l'ancien couple React (CRA) + API Express/MySQL.
   pizza du moment, formats à commander, desserts, histoire, kiosque 24/7, horaires avec
   statut « Ouvert / Fermé » en temps réel, bouton d'appel permanent sur mobile.
 - **Espace gérant** (`/admin`) : pizzas (ajout, modification, photo, « épuisée ce soir »,
-  pizza du moment, ordre), carte (suppléments, desserts, formats), annonces programmables,
+  pizza du moment, photo de l'accueil, ordre), carte (suppléments, desserts, formats), annonces programmables,
   infos et horaires.
 
 ## Stack
@@ -36,6 +36,7 @@ Tout le contenu éditable est dans `content/*.json`, validé par Zod (`src/lib/c
 | `content/carte.json` | Bases, allergènes, suppléments, formats sur commande, desserts |
 | `content/infos.json` | Coordonnées, horaires, réseaux, histoire, kiosque |
 | `content/annonces.json` | Bandeaux d'annonce (dates de début/fin facultatives) |
+| `content/uploads/` | Photos envoyées depuis l'admin, servies par `/media/…` |
 
 **Pourquoi ?** Quelques dizaines d'éléments, un seul éditeur, des modifications
 occasionnelles : une base de données ajouterait un service à héberger, payer, sauvegarder
@@ -48,12 +49,16 @@ complet, retour arrière possible, sauvegarde gratuite.
 - **En local** (sans variables GitHub) : l'admin écrit directement dans `content/`.
 - **En production** : les hébergeurs serverless (Vercel, Netlify…) ont un disque en lecture
   seule. L'admin lit et écrit donc via l'API GitHub (`GITHUB_TOKEN`, `GITHUB_REPOSITORY`).
-  Le site public est une page statique mise en cache (`"use cache"`), invalidée à chaque
-  enregistrement (`updateTag`) : les changements de texte, prix ou disponibilité sont en
-  ligne **immédiatement**. Les nouvelles photos (fichiers dans `public/images/pizzas/`)
-  apparaissent après le redéploiement automatique déclenché par le commit (~1 à 2 min).
-- Les conflits sont gérés : si le fichier a changé entre-temps, GitHub refuse l'écriture et
-  l'admin demande de recharger.
+  Chaque enregistrement forme **un seul commit** (photo + JSON ensemble).
+- **Tout est en ligne immédiatement, sans redéploiement.** Le site public est une page
+  statique mise en cache (`"use cache"`), invalidée à chaque enregistrement (`updateTag`).
+  Les photos envoyées depuis l'admin sont rangées dans `content/uploads/` et servies par la
+  route `/media/…` (lue depuis le dépôt, cache définitif car chaque nom est unique).
+- **Aucun build Vercel pour les commits de l'admin** : `vercel.json` contient un
+  `ignoreCommand` qui annule le déploiement quand un commit ne touche que `content/`. Seuls
+  les changements de code déclenchent un build (et donc un coût).
+- Les conflits sont gérés : si quelqu'un a modifié le contenu entre-temps, GitHub refuse
+  l'avancement de la branche et l'admin demande de recharger.
 
 **Quand passer à une base ?** Commandes en ligne, réservations, plusieurs éditeurs
 simultanés, ou écritures très fréquentes. La couche `store.ts` est le seul endroit à adapter.
@@ -88,6 +93,7 @@ public/images/              logo, photos des pizzas et du lieu
 scripts/hash-password.mjs   génération du hash et du secret
 src/app/page.tsx            site public
 src/app/admin/              connexion, Server Actions, écrans gérant
+src/app/media/              photos envoyées depuis l'admin
 src/components/site/        composants du site public
 src/components/admin/       composants de l'admin
 src/lib/content/            schémas Zod, lecture/écriture, cache

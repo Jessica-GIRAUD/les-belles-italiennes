@@ -54,7 +54,7 @@ export function SiteHeader({
       )}
     >
       <div className="mx-auto flex h-[var(--header-h)] max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
-        <a href="#top" className="flex items-center gap-3" aria-label={`${name}, retour en haut`}>
+        <a href="#top" className="flex shrink-0 items-center gap-3" aria-label={`${name}, retour en haut`}>
           <Image
             src="/images/logo.png"
             alt=""
@@ -63,18 +63,18 @@ export function SiteHeader({
             className="size-11 rounded-full shadow-sm ring-2 ring-paper"
             priority
           />
-          <span className="font-display text-xl leading-none font-medium text-basil-900 italic sm:text-[1.4rem]">
+          <span className="font-script text-[1.65rem] leading-none whitespace-nowrap text-basil-900 sm:text-[1.9rem] lg:text-[1.75rem] xl:text-[1.9rem]">
             {name}
           </span>
         </a>
 
         <nav aria-label="Navigation principale" className="ml-auto hidden lg:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center gap-0.5 xl:gap-1">
             {NAV.map((item) => (
               <li key={item.href}>
                 <a
                   href={item.href}
-                  className="rounded-full px-3 py-2 text-sm font-medium text-ink/75 transition hover:bg-basil-100/70 hover:text-basil-900"
+                  className="rounded-full px-2.5 py-2 text-sm font-medium whitespace-nowrap text-ink/75 transition hover:bg-basil-100/70 hover:text-basil-900 xl:px-3"
                 >
                   {item.label}
                 </a>
@@ -83,11 +83,16 @@ export function SiteHeader({
           </ul>
         </nav>
 
-        <div className="ml-auto flex items-center gap-3 lg:ml-4">
-          <OpenStatus hours={hours} className="hidden xl:inline-flex" />
-          <a href={phoneHref(phone)} className="btn btn-primary hidden sm:inline-flex">
+        <div className="ml-auto flex shrink-0 items-center gap-3 lg:ml-4">
+          <OpenStatus hours={hours} className="hidden 2xl:inline-flex" />
+          <a
+            href={phoneHref(phone)}
+            className="btn btn-primary hidden sm:inline-flex lg:px-3.5 xl:px-5"
+            aria-label={`Appeler le ${formatPhone(phone)}`}
+          >
             <Phone className="size-4" aria-hidden />
-            {formatPhone(phone)}
+            {/* Entre 1024 et 1280 px, la navigation prend la place : icône seule. */}
+            <span className="lg:hidden xl:inline">{formatPhone(phone)}</span>
           </a>
           <button
             type="button"

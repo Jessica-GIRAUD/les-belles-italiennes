@@ -41,6 +41,7 @@ export function OpenStatus({
         tone === "open" && "bg-basil-100 text-basil-900",
         tone === "ochre" && "bg-ochre-100 text-[#7a5310]",
         tone === "closed" && "bg-ink/[0.06] text-ink/70",
+        "whitespace-nowrap",
         className,
       )}
     >

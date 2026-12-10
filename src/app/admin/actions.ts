@@ -17,7 +17,7 @@ import {
   type Infos,
   type Pizza,
 } from "@/lib/content/schema";
-import { StoreError, writeContent } from "@/lib/content/store";
+import { StoreError, type FileWrite } from "@/lib/content/store";
 import { uniqueId } from "@/lib/format";
 
 export type ActionResult =
@@ -96,7 +96,8 @@ export async function logout() {
 
 const MAX_IMAGE_BYTES = 3 * 1024 * 1024;
 
-async function saveImage(dataUrl: string, name: string): Promise<string> {
+/** Prépare la photo (sans l'écrire) : elle part dans le même commit que le JSON. */
+function prepareImage(dataUrl: string, name: string): { file: FileWrite; src: string } {
   const match = /^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/=]+)$/.exec(dataUrl);
   if (!match) throw new StoreError("Format d'image non pris en charge (JPEG, PNG ou WebP).");
   const buffer = Buffer.from(match[2], "base64");
@@ -104,14 +105,28 @@ async function saveImage(dataUrl: string, name: string): Promise<string> {
     throw new StoreError("La photo est trop lourde (3 Mo maximum).");
   }
   const ext = match[1] === "jpeg" ? "jpg" : match[1];
-  const path = `public/images/pizzas/${name}-${Date.now().toString(36)}.${ext}`;
-  await writeContent(path, buffer, `photo ${name}`);
-  return path.replace(/^public/, "");
+  const file = `pizzas/${name}-${Date.now().toString(36)}.${ext}`;
+  // Rangée avec le contenu (pas dans public/) : servie par /media, sans redéploiement.
+  return { file: { path: `content/uploads/${file}`, data: buffer }, src: `/media/${file}` };
 }
 
 /* ───────────────────────── Pizzas ───────────────────────── */
 
 export type PizzaInput = Omit<Pizza, "id"> & { id?: string; imageData?: string };
+
+/** Drapeaux portés par une seule pizza à la fois. */
+const EXCLUSIVE_FLAGS = ["featured", "hero"] as const;
+
+function keepExclusive(pizzas: Pizza[], winner: Pizza): Pizza[] {
+  return pizzas.map((p) => {
+    if (p.id === winner.id) return p;
+    let next = p;
+    for (const flag of EXCLUSIVE_FLAGS) {
+      if (winner[flag] && next[flag]) next = { ...next, [flag]: false };
+    }
+    return next;
+  });
+}
 
 export async function savePizza(input: PizzaInput): Promise<ActionResult> {
   return mutate(async () => {
@@ -119,19 +134,31 @@ export async function savePizza(input: PizzaInput): Promise<ActionResult> {
     const isNew = !input.id;
     const id = input.id ?? uniqueId(input.name, pizzas.map((p) => p.id));
     const { imageData, ...rest } = input;
-
-    // Valider avant d'envoyer une éventuelle photo.
-    let pizza = pizzaSchema.parse({ ...rest, id });
-    if (imageData) pizza = { ...pizza, image: await saveImage(imageData, id) };
-
-    let next = isNew ? [...pizzas, pizza] : pizzas.map((p) => (p.id === id ? pizza : p));
     if (!isNew && !pizzas.some((p) => p.id === id)) {
       throw new StoreError("Cette pizza n'existe plus. Rechargez la page.");
     }
-    // Une seule « pizza du moment » à la fois.
-    if (pizza.featured) next = next.map((p) => (p.id === id ? p : { ...p, featured: false }));
 
-    await saveContent("pizzas", next, `${isNew ? "ajout" : "modification"} de la pizza ${pizza.name}`);
+    let pizza = pizzaSchema.parse({ ...rest, id });
+    const extraFiles: FileWrite[] = [];
+    if (imageData) {
+      const image = prepareImage(imageData, id);
+      extraFiles.push(image.file);
+      pizza = { ...pizza, image: image.src };
+    }
+    if (pizza.hero && !pizza.image) {
+      throw new StoreError("Ajoutez une photo pour mettre cette pizza en accueil.");
+    }
+
+    const next = keepExclusive(
+      isNew ? [...pizzas, pizza] : pizzas.map((p) => (p.id === id ? pizza : p)),
+      pizza,
+    );
+    await saveContent(
+      "pizzas",
+      next,
+      `${isNew ? "ajout" : "modification"} de la pizza ${pizza.name}${imageData ? " (nouvelle photo)" : ""}`,
+      extraFiles,
+    );
     return isNew ? `${pizza.name} a été ajoutée à la carte.` : `${pizza.name} a été mise à jour.`;
   });
 }
@@ -146,29 +173,42 @@ export async function deletePizza(id: string): Promise<ActionResult> {
   });
 }
 
-export async function setPizzaFlag(
-  id: string,
-  flag: "available" | "featured",
-  value: boolean,
-): Promise<ActionResult> {
+type PizzaFlag = "available" | "featured" | "hero";
+
+const FLAG_LABELS: Record<PizzaFlag, { on: string; off: string; commitOn: string; commitOff: string }> = {
+  available: {
+    on: "est de nouveau disponible.",
+    off: "est marquée épuisée.",
+    commitOn: "de nouveau disponible",
+    commitOff: "épuisée",
+  },
+  featured: {
+    on: "est la pizza du moment.",
+    off: "n'est plus la pizza du moment.",
+    commitOn: "pizza du moment",
+    commitOff: "n'est plus pizza du moment",
+  },
+  hero: {
+    on: "est maintenant en photo d'accueil.",
+    off: "n'est plus en photo d'accueil.",
+    commitOn: "en photo d'accueil",
+    commitOff: "retirée de la photo d'accueil",
+  },
+};
+
+export async function setPizzaFlag(id: string, flag: PizzaFlag, value: boolean): Promise<ActionResult> {
   return mutate(async () => {
     const pizzas = await load("pizzas");
     const pizza = pizzas.find((p) => p.id === id);
     if (!pizza) throw new StoreError("Cette pizza n'existe plus.");
-    const next = pizzas.map((p) => {
-      if (p.id === id) return { ...p, [flag]: value };
-      if (flag === "featured" && value) return { ...p, featured: false };
-      return p;
-    });
-    const label =
-      flag === "available"
-        ? value ? "de nouveau disponible" : "épuisée"
-        : value ? "pizza du moment" : "n'est plus pizza du moment";
-    await saveContent("pizzas", next, `${pizza.name} ${label}`);
-    if (flag === "available") {
-      return value ? `${pizza.name} est de nouveau disponible.` : `${pizza.name} est marquée épuisée.`;
+    if (flag === "hero" && value && !pizza.image) {
+      throw new StoreError("Cette pizza n'a pas de photo : ajoutez-en une d'abord.");
     }
-    return value ? `${pizza.name} est la pizza du moment.` : `${pizza.name} n'est plus la pizza du moment.`;
+    const updated = { ...pizza, [flag]: value };
+    const next = keepExclusive(pizzas.map((p) => (p.id === id ? updated : p)), updated);
+    const l = FLAG_LABELS[flag];
+    await saveContent("pizzas", next, `${pizza.name} ${value ? l.commitOn : l.commitOff}`);
+    return `${pizza.name} ${value ? l.on : l.off}`;
   });
 }
 

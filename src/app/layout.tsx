@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Figtree, Fraunces } from "next/font/google";
+import { Dancing_Script, Figtree, Fraunces } from "next/font/google";
 import { Toaster } from "sonner";
 import "./globals.css";
 
@@ -7,7 +7,13 @@ const fraunces = Fraunces({
   variable: "--font-fraunces",
   subsets: ["latin"],
   axes: ["SOFT", "WONK", "opsz"],
-  style: ["normal", "italic"],
+  display: "swap",
+});
+
+// Police manuscrite de l'ancien site et du logo, en rappel.
+const dancingScript = Dancing_Script({
+  variable: "--font-dancing",
+  subsets: ["latin"],
   display: "swap",
 });
 
@@ -44,7 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="fr"
-      className={`${fraunces.variable} ${figtree.variable} antialiased`}
+      className={`${fraunces.variable} ${figtree.variable} ${dancingScript.variable} antialiased`}
     >
       <body className="min-h-dvh">
         {children}

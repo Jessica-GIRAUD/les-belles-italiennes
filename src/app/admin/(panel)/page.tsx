@@ -46,7 +46,7 @@ export default async function AdminHome() {
             <p className="flex items-center gap-2 text-xs font-semibold tracking-widest uppercase opacity-90">
               <Sparkles className="size-3.5" aria-hidden /> Pizza du moment
             </p>
-            <p className="mt-3 font-display text-3xl italic">{featured?.name ?? "Aucune"}</p>
+            <p className="mt-3 font-script text-4xl">{featured?.name ?? "Aucune"}</p>
             {featured && <p className="mt-1 opacity-90">{formatPrice(featured.price)}</p>}
             <p className="mt-6 inline-flex items-center gap-1 text-sm font-semibold">
               Changer <ArrowRight className="size-4 transition group-hover:translate-x-1" aria-hidden />
@@ -85,9 +85,9 @@ export default async function AdminHome() {
           <p className="font-semibold text-ink">Comment sont publiées vos modifications ?</p>
           {github ? (
             <p className="mt-1">
-              Chaque enregistrement est sauvegardé dans l&apos;historique du site (GitHub) et apparaît
-              immédiatement en ligne. Les nouvelles photos s&apos;affichent après la mise à jour
-              automatique du site, en général en moins de deux minutes.
+              Tout est en ligne dès que vous enregistrez, photos comprises : il n&apos;y a rien à
+              publier. Chaque modification est aussi gardée dans l&apos;historique du site (GitHub),
+              ce qui permet de revenir en arrière en cas d&apos;erreur.
             </p>
           ) : (
             <p className="mt-1">

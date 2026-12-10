@@ -83,20 +83,53 @@ export async function readText(relPath: string): Promise<string> {
   return res.text();
 }
 
-export async function writeContent(
-  relPath: string,
-  data: string | Buffer,
-  message: string,
-): Promise<void> {
+/** Lecture d'un fichier binaire (photos envoyées depuis l'admin). */
+export async function readBinary(relPath: string): Promise<Buffer | null> {
   const file = safeRelative(relPath);
-  const buffer = typeof data === "string" ? Buffer.from(data, "utf8") : data;
+  const gh = githubConfig();
+  if (!gh) {
+    try {
+      return await readFile(localPath(file));
+    } catch {
+      return null;
+    }
+  }
+  const res = await fetch(
+    `${gh.api}/repos/${gh.repo}/contents/${file}?ref=${encodeURIComponent(gh.branch)}`,
+    {
+      headers: {
+        Authorization: `Bearer ${gh.token}`,
+        Accept: "application/vnd.github.raw+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+      },
+      cache: "no-store",
+    },
+  );
+  if (res.status === 404) return null;
+  if (!res.ok) throw new StoreError(`Lecture GitHub impossible (${res.status}) : ${file}`);
+  return Buffer.from(await res.arrayBuffer());
+}
+
+export type FileWrite = { path: string; data: string | Buffer };
+
+/**
+ * Écrit un ou plusieurs fichiers. En production, le tout forme UN SEUL commit
+ * (photo + JSON ensemble).
+ */
+export async function writeFiles(files: FileWrite[], message: string): Promise<void> {
+  const entries = files.map((f) => ({
+    path: safeRelative(f.path),
+    buffer: typeof f.data === "string" ? Buffer.from(f.data, "utf8") : f.data,
+  }));
   const gh = githubConfig();
 
   if (!gh) {
     try {
-      const target = localPath(file);
-      await mkdir(path.dirname(target), { recursive: true });
-      await writeFile(target, buffer);
+      for (const { path: file, buffer } of entries) {
+        const target = localPath(file);
+        await mkdir(path.dirname(target), { recursive: true });
+        await writeFile(target, buffer);
+      }
       return;
     } catch (error) {
       const code = (error as NodeJS.ErrnoException).code;
@@ -110,42 +143,51 @@ export async function writeContent(
     }
   }
 
-  const api = `${gh.api}/repos/${gh.repo}/contents/${file}`;
-  const headers = {
-    Authorization: `Bearer ${gh.token}`,
-    Accept: "application/vnd.github+json",
-    "X-GitHub-Api-Version": "2022-11-28",
+  // API Git bas niveau : blobs → arbre → commit → avancement de la branche.
+  const base = `${gh.api}/repos/${gh.repo}/git`;
+  const call = async <T>(url: string, method = "GET", body?: unknown): Promise<T> => {
+    const res = await fetch(url, {
+      method,
+      headers: {
+        Authorization: `Bearer ${gh.token}`,
+        Accept: "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+      },
+      body: body ? JSON.stringify(body) : undefined,
+      cache: "no-store",
+    });
+    if (res.status === 409 || (method === "PATCH" && res.status === 422)) {
+      throw new StoreError(
+        "Le contenu a été modifié entre-temps. Rechargez la page puis réessayez.",
+        "conflict",
+      );
+    }
+    if (!res.ok) throw new StoreError(`Enregistrement GitHub impossible (${res.status}).`);
+    return (await res.json()) as T;
   };
 
-  // Le SHA actuel est requis pour mettre à jour un fichier existant.
-  const current = await fetch(`${api}?ref=${encodeURIComponent(gh.branch)}`, {
-    headers,
-    cache: "no-store",
-  });
-  let sha: string | undefined;
-  if (current.ok) {
-    sha = ((await current.json()) as { sha: string }).sha;
-  } else if (current.status !== 404) {
-    throw new StoreError(`GitHub a répondu ${current.status}.`);
-  }
+  const ref = `heads/${gh.branch}`;
+  const head = await call<{ object: { sha: string } }>(`${base}/ref/${ref}`);
+  const parent = await call<{ tree: { sha: string } }>(`${base}/commits/${head.object.sha}`);
 
-  const res = await fetch(api, {
-    method: "PUT",
-    headers,
-    body: JSON.stringify({
-      message,
-      content: buffer.toString("base64"),
-      branch: gh.branch,
-      sha,
+  const tree = await Promise.all(
+    entries.map(async ({ path: file, buffer }) => {
+      const blob = await call<{ sha: string }>(`${base}/blobs`, "POST", {
+        content: buffer.toString("base64"),
+        encoding: "base64",
+      });
+      return { path: file, mode: "100644", type: "blob", sha: blob.sha };
     }),
+  );
+  const newTree = await call<{ sha: string }>(`${base}/trees`, "POST", {
+    base_tree: parent.tree.sha,
+    tree,
   });
-  if (res.status === 409 || res.status === 422) {
-    throw new StoreError(
-      "Le contenu a été modifié entre-temps. Rechargez la page puis réessayez.",
-      "conflict",
-    );
-  }
-  if (!res.ok) {
-    throw new StoreError(`Enregistrement GitHub impossible (${res.status}).`);
-  }
+  const commit = await call<{ sha: string }>(`${base}/commits`, "POST", {
+    message,
+    tree: newTree.sha,
+    parents: [head.object.sha],
+  });
+  // force: false → refusé si quelqu'un a poussé entre-temps (pas d'écrasement).
+  await call(`${base}/refs/${ref}`, "PATCH", { sha: commit.sha, force: false });
 }

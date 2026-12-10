@@ -47,7 +47,7 @@ function SectionHeading({
 export function MenuSection({ pizzas, carte }: { pizzas: Pizza[]; carte: Carte }) {
   return (
     <section id="carte" className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
-      <SectionHeading eyebrow="Notre carte" title={<>Choisissez votre <em className="text-tomato-500">belle</em>.</>}>
+      <SectionHeading eyebrow="Notre carte" title={<>Choisissez votre <em className="font-script text-[1.15em] text-tomato-500">belle</em>.</>}>
         Toutes nos pizzas sont cuites au feu de bois. Les ingrédients en{" "}
         <span className="font-semibold text-basil-700">vert</span> sont ajoutés après cuisson, pour garder
         toute leur fraîcheur.
@@ -107,7 +107,7 @@ export function FeaturedPizza({ pizza, phone }: { pizza?: Pizza; phone: string }
             <Sparkles className="size-3.5" aria-hidden />
             Pizza du moment
           </p>
-          <h2 className="mt-6 font-display text-[clamp(2.6rem,6vw,4.5rem)] leading-none font-medium italic">
+          <h2 className="mt-6 font-script text-[clamp(3rem,7vw,5.25rem)] leading-none">
             {pizza.name}
           </h2>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-white/90">{pizza.base}</p>
@@ -224,14 +224,14 @@ export function StorySection({ infos }: { infos: Infos }) {
             <Image src="/images/lieu/four.jpg" alt="Le four à bois et une pizza qui en sort" fill sizes="(min-width: 1024px) 22vw, 50vw" className="object-cover" />
           </div>
           <div className="col-span-2 col-start-5 row-span-2 row-start-5 grid place-items-center rounded-4xl bg-tomato-500 p-3 text-center text-white">
-            <p className="font-display text-sm leading-tight italic sm:text-lg">
+            <p className="font-script text-lg leading-tight sm:text-2xl">
               Rénovée en famille, <br />entre amis
             </p>
           </div>
         </div>
 
         <div>
-          <SectionHeading eyebrow="Notre histoire" title={<>Le goût des vacances <em className="text-tomato-500">en Italie</em>.</>} />
+          <SectionHeading eyebrow="Notre histoire" title={<>Le goût des vacances <em className="font-script text-[1.12em] text-tomato-500">en Italie</em>.</>} />
           <div className="mt-6 space-y-4 text-lg leading-relaxed text-ink/75">
             {infos.story.map((p, i) => (
               <p key={i}>{p}</p>
@@ -367,7 +367,7 @@ export function SiteFooter({ infos }: { infos: Infos }) {
           <div className="flex items-center gap-4">
             <Image src="/images/logo.png" alt="" width={64} height={64} className="size-16 rounded-full ring-2 ring-basil-50/20" />
             <div>
-              <p className="font-display text-2xl italic">{infos.name}</p>
+              <p className="font-script text-3xl">{infos.name}</p>
               <p className="text-sm text-basil-50/70">{infos.tagline}</p>
             </div>
           </div>

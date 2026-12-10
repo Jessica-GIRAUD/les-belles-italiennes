@@ -27,6 +27,7 @@
 
   --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-script: var(--font-dancing), "Brush Script MT", cursive;
 
   --radius-4xl: 2rem;
   --radius-5xl: 2.75rem;
@@ -79,6 +80,14 @@
   font-family: var(--font-display);
   font-optical-sizing: auto;
   font-variation-settings: "SOFT" 60, "WONK" 0;
+}
+
+/* Accent manuscrit (Dancing Script) : uniquement en grand, jamais pour du texte courant. */
+@utility font-script {
+  font-family: var(--font-script);
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0;
 }
 
 @utility eyebrow {

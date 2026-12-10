@@ -12,7 +12,8 @@
       "poisson"
     ],
     "available": true,
-    "featured": false
+    "featured": false,
+    "hero": false
   },
   {
     "id": "margherita-extra",
@@ -27,7 +28,8 @@
       "signature"
     ],
     "available": true,
-    "featured": false
+    "featured": false,
+    "hero": true
   },
   {
     "id": "regina",
@@ -38,7 +40,8 @@
     "image": "/images/pizzas/regina.jpg",
     "tags": [],
     "available": true,
-    "featured": false
+    "featured": false,
+    "hero": false
   },
   {
     "id": "calzone",
@@ -48,7 +51,8 @@
     "base": "Sauce tomate cuisinée, mozzarella fior di latte, prosciutto cotto (jambon cuit)",
     "tags": [],
     "available": true,
-    "featured": false
+    "featured": false,
+    "hero": false
   },
   {
     "id": "genovese",
@@ -60,7 +64,8 @@
     "image": "/images/pizzas/genovese.jpg",
     "tags": [],
     "available": true,
-    "featured": true
+    "featured": true,
+    "hero": false
   },
   {
     "id": "vegetariana",
@@ -74,7 +79,8 @@
       "vegetarienne"
     ],
     "available": true,
-    "featured": false
+    "featured": false,
+    "hero": false
   },
   {
     "id": "sicilienne",
@@ -86,7 +92,8 @@
     "image": "/images/pizzas/sicilienne.jpg",
     "tags": [],
     "available": true,
-    "featured": false
+    "featured": false,
+    "hero": false
   },
   {
     "id": "deliciosa",
@@ -98,7 +105,8 @@
     "image": "/images/pizzas/deliciosa.jpg",
     "tags": [],
     "available": true,
-    "featured": false
+    "featured": false,
+    "hero": false
   },
   {
     "id": "parma",
@@ -112,7 +120,8 @@
       "signature"
     ],
     "available": true,
-    "featured": false
+    "featured": false,
+    "hero": false
   },
   {
     "id": "spianata-calabrese",
@@ -126,7 +135,8 @@
       "piquante"
     ],
     "available": true,
-    "featured": false
+    "featured": false,
+    "hero": false
   },
   {
     "id": "margherita-piccante",
@@ -140,7 +150,8 @@
       "piquante"
     ],
     "available": true,
-    "featured": false
+    "featured": false,
+    "hero": false
   },
   {
     "id": "toscana",
@@ -152,7 +163,8 @@
     "image": "/images/pizzas/toscana.jpg",
     "tags": [],
     "available": true,
-    "featured": false
+    "featured": false,
+    "hero": false
   },
   {
     "id": "primavera",
@@ -167,7 +179,8 @@
       "signature"
     ],
     "available": true,
-    "featured": false
+    "featured": false,
+    "hero": false
   },
   {
     "id": "savoyarde",
@@ -178,7 +191,8 @@
     "image": "/images/pizzas/savoyarde.jpg",
     "tags": [],
     "available": true,
-    "featured": false
+    "featured": false,
+    "hero": false
   },
   {
     "id": "bresaola",
@@ -190,7 +204,8 @@
     "image": "/images/pizzas/bresaola.jpg",
     "tags": [],
     "available": true,
-    "featured": false
+    "featured": false,
+    "hero": false
   },
   {
     "id": "capra-bianca",
@@ -203,7 +218,8 @@
       "vegetarienne"
     ],
     "available": true,
-    "featured": false
+    "featured": false,
+    "hero": false
   },
   {
     "id": "carbonara-bianca",
@@ -214,7 +230,8 @@
     "image": "/images/pizzas/carbonara-bianca.jpg",
     "tags": [],
     "available": true,
-    "featured": false
+    "featured": false,
+    "hero": false
   },
   {
     "id": "gorgonzola",
@@ -227,7 +244,8 @@
       "vegetarienne"
     ],
     "available": true,
-    "featured": false
+    "featured": false,
+    "hero": false
   },
   {
     "id": "quattro-formaggi",
@@ -241,7 +259,8 @@
       "vegetarienne"
     ],
     "available": true,
-    "featured": false
+    "featured": false,
+    "hero": false
   },
   {
     "id": "raclette",
@@ -253,7 +272,8 @@
     "image": "/images/pizzas/raclette.jpg",
     "tags": [],
     "available": true,
-    "featured": false
+    "featured": false,
+    "hero": false
   },
   {
     "id": "gyros",
@@ -264,7 +284,8 @@
     "note": "Aussi en version Kébab : sauce blanche après cuisson",
     "tags": [],
     "available": true,
-    "featured": false
+    "featured": false,
+    "hero": false
   },
   {
     "id": "nicoise",
@@ -278,7 +299,8 @@
       "poisson"
     ],
     "available": true,
-    "featured": false
+    "featured": false,
+    "hero": false
   },
   {
     "id": "madrilene",
@@ -289,7 +311,8 @@
     "note": "Œuf en supplément : +0,50 €",
     "tags": [],
     "available": true,
-    "featured": false
+    "featured": false,
+    "hero": false
   },
   {
     "id": "mexicaine",
@@ -302,7 +325,8 @@
       "piquante"
     ],
     "available": true,
-    "featured": false
+    "featured": false,
+    "hero": false
   },
   {
     "id": "indienne",
@@ -312,7 +336,8 @@
     "base": "Mozzarella fior di latte, filet de poulet mariné au curry, oignons, crème de coco, épices",
     "tags": [],
     "available": true,
-    "featured": false
+    "featured": false,
+    "hero": false
   },
   {
     "id": "norvegienne",
@@ -325,7 +350,8 @@
       "poisson"
     ],
     "available": true,
-    "featured": false
+    "featured": false,
+    "hero": false
   },
   {
     "id": "fermiere",
@@ -335,6 +361,7 @@
     "base": "Mozzarella fior di latte, parmesan, poulet mariné aux herbes de Provence, lard, champignons, oignons, œuf, persil frais",
     "tags": [],
     "available": true,
-    "featured": false
+    "featured": false,
+    "hero": false
   }
 ]

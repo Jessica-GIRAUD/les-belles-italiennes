@@ -15,7 +15,7 @@ const price = z.coerce
   .transform((v) => Math.round(v * 100) / 100);
 const imagePath = z
   .string()
-  .regex(/^\/images\/[a-z0-9/_.-]+$/i, "Chemin d'image invalide.")
+  .regex(/^\/(images|media)\/[a-z0-9/_.-]+$/i, "Chemin d'image invalide.")
   .optional();
 
 export const PIZZA_CATEGORIES = ["tomate", "bianca", "monde"] as const;
@@ -69,6 +69,8 @@ export const pizzaSchema = z.object({
   tags: z.array(z.enum(PIZZA_TAGS)).default([]),
   available: z.boolean().default(true),
   featured: z.boolean().default(false),
+  /** Photo affichée en grand dans le haut de la page d'accueil. */
+  hero: z.boolean().default(false),
 });
 export type Pizza = z.infer<typeof pizzaSchema>;
 export const pizzasSchema = z.array(pizzaSchema);

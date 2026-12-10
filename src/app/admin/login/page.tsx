@@ -14,7 +14,7 @@ export default function LoginPage() {
       <div className="relative hidden lg:block">
         <Image src="/images/lieu/four.jpg" alt="" fill priority sizes="50vw" className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-basil-900/80 via-basil-900/10 to-transparent" />
-        <p className="absolute right-12 bottom-12 left-12 font-display text-4xl leading-tight text-white italic">
+        <p className="absolute right-12 bottom-12 left-12 font-script text-5xl leading-tight text-white">
           « La passion de la cuisson au feu de bois. »
         </p>
       </div>

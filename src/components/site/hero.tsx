@@ -47,7 +47,7 @@ export function Hero({ infos, hero }: { infos: Infos; hero?: Pizza }) {
 
           <h1 className="mt-6 font-display text-[clamp(2.75rem,6.6vw,5rem)] leading-[0.95] font-medium tracking-[-0.02em] text-basil-900 text-balance">
             Pizzas napolitaines,{" "}
-            <em className="font-normal text-tomato-500">cuites au feu&nbsp;de&nbsp;bois.</em>
+            <em className="font-script text-[1.12em] leading-[0.9] text-tomato-500">cuites au feu&nbsp;de&nbsp;bois.</em>
           </h1>
 
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted text-pretty">
@@ -115,7 +115,13 @@ export function Hero({ infos, hero }: { infos: Infos; hero?: Pizza }) {
               </span>
               <span className="text-sm leading-tight">
                 <span className="block font-semibold text-ink">{hero.name}</span>
-                <span className="block text-xs text-muted">Notre coup de cœur</span>
+                <span className="block text-xs text-muted">
+                  {hero.featured
+                    ? "Pizza du moment"
+                    : hero.tags.includes("signature")
+                      ? "Notre coup de cœur"
+                      : "Cuite au feu de bois"}
+                </span>
               </span>
             </p>
           )}
@@ -144,7 +150,7 @@ export function IngredientMarquee() {
     <div className="relative overflow-hidden bg-basil-700 py-4 text-basil-50" aria-hidden>
       <div className="flex w-max animate-marquee gap-8 whitespace-nowrap">
         {items.map((item, i) => (
-          <span key={i} className="flex items-center gap-8 font-display text-xl italic">
+          <span key={i} className="flex items-center gap-8 font-script text-2xl">
             {item}
             <span className="text-ochre not-italic">✦</span>
           </span>

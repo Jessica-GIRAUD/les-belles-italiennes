@@ -38,7 +38,7 @@ export function AdminNav({ mode }: { mode: StoreMode }) {
         <Link href="/admin" className="flex items-center gap-3 px-2">
           <Image src="/images/logo.png" alt="" width={40} height={40} className="size-10 rounded-full" />
           <span className="leading-tight">
-            <span className="block font-display text-lg text-basil-900 italic">Les Belles Italiennes</span>
+            <span className="block font-script text-xl text-basil-900">Les Belles Italiennes</span>
             <span className="block text-xs text-muted">Espace gérant</span>
           </span>
         </Link>
@@ -81,7 +81,7 @@ export function AdminNav({ mode }: { mode: StoreMode }) {
       {/* Mobile : barre du haut + onglets en bas */}
       <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-line bg-paper/90 px-4 py-3 backdrop-blur lg:hidden">
         <Image src="/images/logo.png" alt="" width={32} height={32} className="size-8 rounded-full" />
-        <span className="font-display text-lg text-basil-900 italic">Espace gérant</span>
+        <span className="font-script text-xl text-basil-900">Les Belles Italiennes</span>
         <a href="/" target="_blank" className="ml-auto grid size-10 place-items-center rounded-full text-ink/70 hover:bg-ink/5" aria-label="Voir le site">
           <ExternalLink className="size-4.5" />
         </a>
@@ -124,12 +124,12 @@ function ModeBadge({ mode }: { mode: StoreMode }) {
       )}
       title={
         github
-          ? "Chaque enregistrement crée un commit sur le dépôt GitHub."
+          ? "Rien à publier : chaque enregistrement est en ligne immédiatement, et gardé dans l'historique GitHub."
           : "Les modifications sont écrites dans le dossier content/ du projet."
       }
     >
       {github ? <GitBranch className="mt-0.5 size-3.5 shrink-0" /> : <HardDrive className="mt-0.5 size-3.5 shrink-0" />}
-      {github ? "Publication via GitHub" : "Mode local (développement)"}
+      {github ? "En ligne dès l'enregistrement" : "Mode local (développement)"}
     </p>
   );
 }

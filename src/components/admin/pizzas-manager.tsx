@@ -3,6 +3,7 @@
 import {
   ArrowDown,
   ArrowUp,
+  House,
   ImageOff,
   Pencil,
   Plus,
@@ -48,8 +49,12 @@ function notify(result: ActionResult) {
   return result.ok;
 }
 
+type Flag = "available" | "featured" | "hero";
+/** Une seule pizza à la fois peut porter ces drapeaux. */
+const EXCLUSIVE: Flag[] = ["featured", "hero"];
+
 type Optimistic =
-  | { type: "flag"; id: string; flag: "available" | "featured"; value: boolean }
+  | { type: "flag"; id: string; flag: Flag; value: boolean }
   | { type: "delete"; id: string };
 
 export function PizzasManager({ pizzas }: { pizzas: Pizza[] }) {
@@ -57,7 +62,7 @@ export function PizzasManager({ pizzas }: { pizzas: Pizza[] }) {
     if (action.type === "delete") return state.filter((p) => p.id !== action.id);
     return state.map((p) => {
       if (p.id === action.id) return { ...p, [action.flag]: action.value };
-      if (action.flag === "featured" && action.value) return { ...p, featured: false };
+      if (EXCLUSIVE.includes(action.flag) && action.value) return { ...p, [action.flag]: false };
       return p;
     });
   });
@@ -77,7 +82,7 @@ export function PizzasManager({ pizzas }: { pizzas: Pizza[] }) {
     );
   }, [optimistic, query, category]);
 
-  const toggle = (pizza: Pizza, flag: "available" | "featured") => {
+  const toggle = (pizza: Pizza, flag: Flag) => {
     const value = !pizza[flag];
     startTransition(async () => {
       apply({ type: "flag", id: pizza.id, flag, value });
@@ -155,6 +160,9 @@ export function PizzasManager({ pizzas }: { pizzas: Pizza[] }) {
                   {pizza.featured && (
                     <span className="rounded-full bg-tomato-50 px-2 py-0.5 text-[0.7rem] font-semibold text-tomato-600">Du moment</span>
                   )}
+                  {pizza.hero && (
+                    <span className="rounded-full bg-basil-100 px-2 py-0.5 text-[0.7rem] font-semibold text-basil-900">Photo d&apos;accueil</span>
+                  )}
                 </p>
                 <p className="truncate text-sm text-muted">
                   {CATEGORY_LABELS[pizza.category].short} · {formatPrice(pizza.price)}
@@ -168,6 +176,14 @@ export function PizzasManager({ pizzas }: { pizzas: Pizza[] }) {
               <div className="flex items-center gap-0.5">
                 <IconButton label={pizza.featured ? "Retirer de « pizza du moment »" : "Définir comme pizza du moment"} onClick={() => toggle(pizza, "featured")} className="hidden sm:grid">
                   <Star className={cn("size-4.5", pizza.featured ? "fill-tomato-500 text-tomato-500" : "")} />
+                </IconButton>
+                <IconButton
+                  label={pizza.hero ? "Photo d'accueil actuelle" : "Mettre en photo d'accueil"}
+                  onClick={() => !pizza.hero && toggle(pizza, "hero")}
+                  disabled={!pizza.image}
+                  className="hidden sm:grid"
+                >
+                  <House className={cn("size-4.5", pizza.hero && "fill-basil-100 text-basil-700")} />
                 </IconButton>
                 <div className="hidden md:flex">
                   <IconButton label="Monter" onClick={() => move(pizza, -1)}>
@@ -276,6 +292,7 @@ const EMPTY: PizzaInput = {
   tags: [],
   available: true,
   featured: false,
+  hero: false,
 };
 
 function PizzaSheet({
@@ -416,6 +433,17 @@ function PizzaForm({
       <div className="space-y-4 rounded-2xl bg-white p-4 ring-1 ring-line">
         <Switch checked={values.available} onChange={(v) => set("available", v)} label="Disponible" description="Décochez si elle est épuisée ce soir : elle reste visible, grisée." />
         <Switch checked={values.featured} onChange={(v) => set("featured", v)} label="Pizza du moment" description="Mise en avant sur le site. Remplace la pizza du moment actuelle." />
+        <Switch
+          checked={values.hero}
+          onChange={(v) => set("hero", v)}
+          disabled={!values.image && !values.imageData}
+          label="Photo de l'accueil"
+          description={
+            values.image || values.imageData
+              ? "Sa photo s'affiche en grand en haut du site. Remplace la photo actuelle."
+              : "Ajoutez d'abord une photo à cette pizza."
+          }
+        />
       </div>
 
       <div className="sticky bottom-0 -mx-6 flex justify-end gap-2 border-t border-line bg-cream/95 px-6 py-4 backdrop-blur">

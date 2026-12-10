@@ -8,7 +8,7 @@ import {
   pizzasSchema,
   type SiteContent,
 } from "./schema";
-import { readText, writeContent } from "./store";
+import { readText, writeFiles, type FileWrite } from "./store";
 
 export const CONTENT_TAG = "content";
 
@@ -52,12 +52,16 @@ export async function saveContent<K extends ContentKey>(
   key: K,
   value: z.input<(typeof CONTENT_FILES)[K]["schema"]>,
   message: string,
+  extraFiles: FileWrite[] = [],
 ) {
+  await writeFiles([...extraFiles, serializeContent(key, value)], `admin: ${message}`);
+}
+
+/** Valide puis sérialise un fichier de contenu, prêt à être écrit. */
+export function serializeContent<K extends ContentKey>(
+  key: K,
+  value: z.input<(typeof CONTENT_FILES)[K]["schema"]>,
+): FileWrite {
   const { path, schema } = CONTENT_FILES[key];
-  const parsed = schema.parse(value);
-  await writeContent(
-    path,
-    `${JSON.stringify(parsed, null, 2)}\n`,
-    `admin: ${message}`,
-  );
+  return { path, data: `${JSON.stringify(schema.parse(value), null, 2)}\n` };
 }
