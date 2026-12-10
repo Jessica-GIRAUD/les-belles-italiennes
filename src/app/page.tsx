@@ -13,6 +13,7 @@ import {
 import { SiteHeader } from "@/components/site/site-header";
 import { getSiteContent } from "@/lib/content";
 import { mapsUrl } from "@/lib/format";
+import { siteUrl } from "@/lib/site-url";
 
 export default async function HomePage() {
   const { pizzas, carte, infos, annonces } = await getSiteContent();
@@ -28,6 +29,12 @@ export default async function HomePage() {
     "@context": "https://schema.org",
     "@type": "Restaurant",
     name: infos.name,
+    url: siteUrl,
+    image: `${siteUrl}/opengraph-image.jpg`,
+    logo: `${siteUrl}/images/logo.png`,
+    hasMenu: `${siteUrl}/#carte`,
+    priceRange: "€",
+    description: infos.tagline,
     servesCuisine: ["Pizza", "Italienne"],
     telephone: infos.phone,
     email: infos.email,

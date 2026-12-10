@@ -60,7 +60,7 @@ export default async function AdminHome() {
         </Link>
 
         <div className="rounded-3xl border border-line bg-paper p-6">
-          <h2 className="font-script text-3xl text-basil-900">Raccourcis</h2>
+          <h2 className="font-display text-2xl font-semibold text-basil-900">Raccourcis</h2>
           <ul className="mt-4 divide-y divide-line">
             {[
               { href: "/admin/pizzas", text: "Marquer une pizza épuisée ce soir" },

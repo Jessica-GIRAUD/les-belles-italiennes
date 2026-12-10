@@ -115,6 +115,8 @@ export function SubmitButton({
   );
 }
 
+// Manuscrit (font-script) réservé aux grands titres de page (PageHeader) ;
+// les titres de cartes, tiroirs et dialogues sont en font-display.
 export function Card({ title, description, children, className, action }: {
   title?: string;
   description?: string;
@@ -127,7 +129,7 @@ export function Card({ title, description, children, className, action }: {
       {(title || action) && (
         <header className="mb-5 flex flex-wrap items-start justify-between gap-3">
           <div>
-            {title && <h2 className="font-script text-3xl leading-tight text-basil-900">{title}</h2>}
+            {title && <h2 className="font-display text-2xl leading-tight font-semibold text-basil-900">{title}</h2>}
             {description && <p className="mt-1 text-sm text-muted">{description}</p>}
           </div>
           {action}
@@ -190,7 +192,7 @@ export function Sheet({
     >
       <div className="flex h-full w-full flex-col bg-cream shadow-2xl sm:rounded-l-3xl">
         <header className="flex items-center justify-between gap-4 border-b border-line px-6 py-4">
-          <h2 className="font-script text-3xl leading-tight text-basil-900">{title}</h2>
+          <h2 className="font-display text-2xl leading-tight font-semibold text-basil-900">{title}</h2>
           <button type="button" onClick={onClose} className="grid size-10 place-items-center rounded-full hover:bg-ink/5" aria-label="Fermer">
             <X className="size-5" />
           </button>
@@ -242,7 +244,7 @@ export function ConfirmDialog({
         <div className="grid size-11 place-items-center rounded-full bg-tomato-50 text-tomato-600">
           <Trash2 className="size-5" aria-hidden />
         </div>
-        <h2 className="mt-4 font-script text-3xl leading-tight text-ink">{title}</h2>
+        <h2 className="mt-4 font-display text-2xl leading-tight font-semibold text-ink">{title}</h2>
         <div className="mt-2 text-muted">{message}</div>
         <div className="mt-6 flex justify-end gap-2">
           <button type="button" onClick={onCancel} className="btn btn-ghost">

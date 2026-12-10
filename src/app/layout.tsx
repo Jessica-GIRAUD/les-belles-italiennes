@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Dancing_Script, Figtree, Fraunces } from "next/font/google";
 import { Toaster } from "sonner";
+import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -23,8 +24,8 @@ const figtree = Figtree({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
-
+// Icônes (favicon.ico, icon.png, apple-icon.png) et image de partage
+// (opengraph-image.jpg) sont des fichiers de src/app/ : Next génère les balises.
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
@@ -33,13 +34,17 @@ export const metadata: Metadata = {
   },
   description:
     "Pizzas napolitaines cuites au feu de bois à Ségoufielle (Gers). Pâte maison maturée 48 h, farine italienne, produits de saison, bio et AOP. Commande par téléphone.",
+  applicationName: "Les Belles Italiennes",
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "fr_FR",
+    url: "/",
     siteName: "Les Belles Italiennes",
-    images: ["/images/pizzas/margherita-extra.jpg"],
   },
-  icons: { icon: "/images/logo.png", apple: "/images/logo.png" },
+  twitter: { card: "summary_large_image" },
+  appleWebApp: { title: "Belles Italiennes" },
+  formatDetection: { telephone: true },
 };
 
 export const viewport: Viewport = {
@@ -50,6 +55,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="fr"
+      // Next coupe le défilement doux pendant les changements de page.
+      data-scroll-behavior="smooth"
       className={`${fraunces.variable} ${figtree.variable} ${dancingScript.variable} antialiased`}
     >
       <body className="min-h-dvh">

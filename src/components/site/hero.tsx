@@ -2,6 +2,7 @@ import { ArrowDown, Flame, Leaf, Phone, Wheat } from "lucide-react";
 import Image from "next/image";
 import type { Infos, Pizza } from "@/lib/content/schema";
 import { formatPhone, formatPrice, phoneHref } from "@/lib/format";
+import { ZoomablePhoto } from "./zoomable-photo";
 
 const PROOFS = [
   { Icon: Wheat, title: "48 h de maturation", text: "Pâte maison, farine italienne" },
@@ -94,12 +95,12 @@ export function Hero({ infos, hero }: { infos: Infos; hero?: Pizza }) {
           </div>
 
           <figure className="absolute -bottom-8 -left-2 w-36 rotate-[-4deg] rounded-3xl bg-paper p-2 shadow-[0_24px_50px_-24px_rgb(29_27_23/0.5)] sm:-left-12 sm:w-44">
-            <Image
+            <ZoomablePhoto
               src="/images/lieu/grange-terrasse.jpg"
               alt="La terrasse devant notre grange gersoise"
-              width={320}
-              height={320}
-              className="aspect-square rounded-2xl object-cover"
+              width={1600}
+              height={1200}
+              thumbClassName="aspect-square rounded-2xl object-cover"
             />
             <figcaption className="px-1 pt-2 pb-1 text-center text-xs font-semibold text-basil-900">
               Notre grange gersoise

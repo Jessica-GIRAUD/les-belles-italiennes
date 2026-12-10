@@ -59,6 +59,15 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  /* L'admin n'a pas l'en-tête du site : seulement sa barre mobile (~65px),
+     rien sur desktop. Sinon Next croit le haut des pages masqué et re-scrolle. */
+  html:has([data-admin]) {
+    scroll-padding-top: 4.25rem;
+    @media (width >= 64rem) {
+      scroll-padding-top: 0;
+    }
+  }
+
   body {
     background: var(--color-cream);
     color: var(--color-ink);
