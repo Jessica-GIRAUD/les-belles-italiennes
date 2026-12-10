@@ -1,0 +1,9 @@
+[
+  {
+    "id": "fermeture-annuelle-2026",
+    "message": "Fermeture annuelle de la pizzeria à partir du dimanche 20 décembre à 21 h.",
+    "tone": "important",
+    "endsAt": "2026-12-21",
+    "published": true
+  }
+]

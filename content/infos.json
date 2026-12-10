@@ -1,0 +1,36 @@
+{
+  "name": "Les Belles Italiennes",
+  "tagline": "La passion de la cuisson au feu de bois",
+  "phone": "0562614004",
+  "email": "lesbellesitaliennes@orange.fr",
+  "address": {
+    "street": "5 bis impasse Larredut",
+    "postalCode": "32600",
+    "city": "Ségoufielle"
+  },
+  "socials": {
+    "instagram": "https://www.instagram.com/lesbellesitaliennes",
+    "facebook": "https://www.facebook.com/LesBellesItaliennesPizzeria"
+  },
+  "orderingNote": "Commandez par téléphone, on vous prépare tout ça au feu de bois.",
+  "hours": [
+    { "day": 1, "slots": [] },
+    { "day": 2, "slots": [{ "open": "17:00", "close": "21:00" }] },
+    { "day": 3, "slots": [{ "open": "17:00", "close": "21:00" }] },
+    { "day": 4, "slots": [{ "open": "17:00", "close": "21:00" }] },
+    { "day": 5, "slots": [{ "open": "17:00", "close": "21:30" }] },
+    { "day": 6, "slots": [{ "open": "17:00", "close": "21:30" }] },
+    { "day": 0, "slots": [{ "open": "17:00", "close": "21:00" }] }
+  ],
+  "story": [
+    "Nos pizzas suivent la tradition napolitaine. La pâte est faite maison avec une farine italienne, puis les pâtons maturent au moins 48 heures : c'est ce qui la rend si légère et digeste.",
+    "Elles cuisent dans un vrai four à bois Le Panyol, avec des produits choisis avec soin : de saison d'abord, italiens, bio et AOP dès que possible. L'idée ? Retrouver le goût des vacances en Italie.",
+    "La pizzeria a pris place dans une ancienne grange gersoise, rénovée en chantier participatif avec la famille et les amis : façade en briques, colombages apparents, adobe en terre crue, enduits à la chaux et peintures aux ocres naturelles."
+  ],
+  "kiosk": {
+    "enabled": true,
+    "title": "Le kiosque à pizzas, 24 h/24",
+    "text": "Une envie de pizza en dehors de nos horaires ? Notre distributeur, devant la pizzeria, est ouvert 24 h/24 et 7 j/7. Les pizzas sont préparées chaque jour, cuites entièrement au feu de bois, refroidies, emballées et conservées à 4 °C. Il ne reste plus qu'à les réchauffer.",
+    "pizzas": ["Régina", "4 Fromages", "Carbonara", "Savoyarde"]
+  }
+}

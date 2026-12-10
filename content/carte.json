@@ -1,0 +1,58 @@
+{
+  "sauces": [
+    {
+      "name": "Sauce tomate cuisinée",
+      "description": "Pulpe de tomates, ail, origan, huile d'olive, basilic frais"
+    },
+    {
+      "name": "Pesto alla genovese",
+      "description": "Basilic frais, ail, parmesan DOP, pignons, huile d'olive — ajouté en fin de cuisson"
+    }
+  ],
+  "allergenNote": "Notre pesto contient des pignons de pin : pensez-y si vous êtes allergique. Pour toute autre allergie, demandez-nous en commandant.",
+  "supplements": [
+    { "name": "Burrata entière (100 g)", "price": 2 },
+    { "name": "Charcuterie", "price": 2 },
+    { "name": "Fromage", "price": 2 },
+    { "name": "Artichauts", "price": 2 },
+    { "name": "Œuf", "price": 1 },
+    { "name": "Anchois", "price": 1 }
+  ],
+  "specialsNote": "À commander 48 h à l'avance pour vos événements et grandes occasions. Prix communiqués lors de la commande.",
+  "specials": [
+    {
+      "id": "grand-format",
+      "name": "Pizza grand format 60 × 40 cm",
+      "description": "Au choix dans notre carte, à partager entre amis ou en famille.",
+      "image": "/images/pizzas/grand-format.jpg"
+    },
+    {
+      "id": "pizza-apero",
+      "name": "Pizza apéro",
+      "description": "Sauce tomate cuisinée, olives, pesto de basilic, basilic frais, huile d'olive extra vierge et origan. Charcuterie italienne en supplément.",
+      "formats": "40 × 40 ou 60 × 40 cm",
+      "image": "/images/pizzas/napolitaine.jpg"
+    },
+    {
+      "id": "pissaladiere",
+      "name": "Pissaladière",
+      "description": "Aux saveurs typiquement provençales : oignons grillés au feu de bois, anchois, olives, huile d'olive extra vierge et origan.",
+      "formats": "40 × 40 ou 60 × 40 cm",
+      "image": "/images/pizzas/pissaladiere.jpg"
+    },
+    {
+      "id": "teglia",
+      "name": "Teglia alla romana",
+      "description": "Une pâte rustique et épaisse, étonnamment légère et aérienne. Tomates, parmesan, huile d'olive extra vierge et origan. Charcuterie italienne en supplément.",
+      "formats": "40 × 40 ou 60 × 40 cm",
+      "image": "/images/pizzas/teglia.jpg"
+    }
+  ],
+  "desserts": [
+    { "id": "mousse-chocolat", "name": "Mousse au chocolat" },
+    { "id": "panna-cotta", "name": "Panna cotta vanille", "description": "Coulis de fruits rouges" },
+    { "id": "tiramisu", "name": "Tiramisu café", "description": "Caramel au beurre salé" },
+    { "id": "banoffee", "name": "Banoffee" },
+    { "id": "calzone-gourmand", "name": "Calzone gourmand", "description": "Nutella, bananes, noix de coco râpée" }
+  ]
+}

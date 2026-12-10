@@ -1,0 +1,340 @@
+[
+  {
+    "id": "napolitaine",
+    "name": "Napolitaine",
+    "category": "tomate",
+    "price": 12,
+    "base": "Sauce tomate cuisinée, anchois, câpres à queue, olives, origan",
+    "afterBake": "Tomates séchées et basilic frais",
+    "note": "Avec ou sans mozzarella, à préciser lors de la commande",
+    "image": "/images/pizzas/napolitaine.jpg",
+    "tags": [
+      "poisson"
+    ],
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "margherita-extra",
+    "name": "Margherita Extra",
+    "category": "tomate",
+    "price": 12,
+    "base": "Sauce tomate cuisinée, mozzarella fior di latte",
+    "afterBake": "Burrata AOP, pesto de basilic, basilic frais",
+    "image": "/images/pizzas/margherita-extra.jpg",
+    "tags": [
+      "vegetarienne",
+      "signature"
+    ],
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "regina",
+    "name": "Régina",
+    "category": "tomate",
+    "price": 13,
+    "base": "Sauce tomate cuisinée, mozzarella fior di latte, prosciutto cotto (jambon cuit), œuf, champignons",
+    "image": "/images/pizzas/regina.jpg",
+    "tags": [],
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "calzone",
+    "name": "Calzone jambon fromage",
+    "category": "tomate",
+    "price": 12,
+    "base": "Sauce tomate cuisinée, mozzarella fior di latte, prosciutto cotto (jambon cuit)",
+    "tags": [],
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "genovese",
+    "name": "Génovèse",
+    "category": "tomate",
+    "price": 15,
+    "base": "Crème de pesto de basilic, mozzarella fior di latte, parmesan",
+    "afterBake": "Roquette, prosciutto cotto, tomates cerises, burrata entière, éclats de pistache et crème de balsamique",
+    "image": "/images/pizzas/genovese.jpg",
+    "tags": [],
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "vegetariana",
+    "name": "Végétariana",
+    "category": "tomate",
+    "price": 14,
+    "base": "Sauce tomate cuisinée, mozzarella fior di latte, aubergines, courgettes, poivrons et oignons grillés au feu de bois",
+    "afterBake": "Chèvre frais, pesto de basilic",
+    "image": "/images/pizzas/vegetariana.jpg",
+    "tags": [
+      "vegetarienne"
+    ],
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "sicilienne",
+    "name": "Sicilienne",
+    "category": "tomate",
+    "price": 15,
+    "base": "Sauce tomate cuisinée, mozzarella fior di latte, aubergines grillées au feu de bois",
+    "afterBake": "Coppa di Parma, chèvre frais, tomates séchées, pesto de basilic, basilic frais",
+    "image": "/images/pizzas/sicilienne.jpg",
+    "tags": [],
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "deliciosa",
+    "name": "Déliciosa",
+    "category": "tomate",
+    "price": 15,
+    "base": "Sauce tomate cuisinée, coppa di Parma, scamorza fumée, courgettes grillées au feu de bois",
+    "afterBake": "Roquette, tomates séchées, pesto de basilic",
+    "image": "/images/pizzas/deliciosa.jpg",
+    "tags": [],
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "parma",
+    "name": "Parma",
+    "category": "tomate",
+    "price": 15,
+    "base": "Sauce tomate cuisinée, mozzarella di bufala",
+    "afterBake": "Roquette, jambon de Parme 24 mois AOP, tomates séchées, pesto de basilic, parmesan affiné 24 mois DOP",
+    "image": "/images/pizzas/parma.jpg",
+    "tags": [
+      "signature"
+    ],
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "spianata-calabrese",
+    "name": "Spianata Calabrese Piccante",
+    "category": "tomate",
+    "price": 14,
+    "base": "Sauce tomate cuisinée, mozzarella fior di latte, spianata calabrese piquante, scamorza fumée",
+    "note": "Chèvre frais et oignons rouges après cuisson : +1 €",
+    "image": "/images/pizzas/spianata-calabrese.jpg",
+    "tags": [
+      "piquante"
+    ],
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "margherita-piccante",
+    "name": "Margherita Piccante",
+    "category": "tomate",
+    "price": 13,
+    "base": "Sauce tomate cuisinée, mozzarella di bufala AOP, spianata calabrese piquante",
+    "afterBake": "Burrata AOP, pesto de basilic, basilic frais",
+    "image": "/images/pizzas/margherita-picante.jpg",
+    "tags": [
+      "piquante"
+    ],
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "toscana",
+    "name": "Toscana",
+    "category": "tomate",
+    "price": 14,
+    "base": "Base pesto de basilic, sauce tomate, mozzarella fior di latte",
+    "afterBake": "Roquette, coppa di Parma, tomates cerises et artichauts",
+    "image": "/images/pizzas/toscana.jpg",
+    "tags": [],
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "primavera",
+    "name": "Primavera",
+    "category": "tomate",
+    "price": 15,
+    "base": "Sauce tomate maison, mozzarella fior di latte, parmesan DOP",
+    "afterBake": "Roquette, chiffonnade de jambon blanc, tomates cerises, artichauts, pesto de basilic et burrata crémeuse",
+    "note": "Notre Primavera reste à la carte !",
+    "image": "/images/pizzas/primavera.jpg",
+    "tags": [
+      "signature"
+    ],
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "savoyarde",
+    "name": "La Savoyarde",
+    "category": "bianca",
+    "price": 15,
+    "base": "Mozzarella, taleggio, pommes de terre, guanciale, oignons et thym",
+    "image": "/images/pizzas/savoyarde.jpg",
+    "tags": [],
+    "available": true,
+    "featured": true
+  },
+  {
+    "id": "bresaola",
+    "name": "Bresaola",
+    "category": "bianca",
+    "price": 15,
+    "base": "Mozzarella fior di latte, parmesan",
+    "afterBake": "Bresaola punta d'anca DOP (bœuf poivré séché), parmesan affiné 24 mois DOP, noix, miel, tuiles de parmesan",
+    "image": "/images/pizzas/bresaola.jpg",
+    "tags": [],
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "capra-bianca",
+    "name": "Capra Bianca",
+    "category": "bianca",
+    "price": 14,
+    "base": "Mozzarella fior di latte, chèvre, miel, noix",
+    "image": "/images/pizzas/capra-bianca.jpg",
+    "tags": [
+      "vegetarienne"
+    ],
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "carbonara-bianca",
+    "name": "Carbonara Bianca",
+    "category": "bianca",
+    "price": 14,
+    "base": "Mozzarella fior di latte, parmesan, guanciale grillé, œuf, oignons, persil frais",
+    "image": "/images/pizzas/carbonara-bianca.jpg",
+    "tags": [],
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "gorgonzola",
+    "name": "Gorgonzola",
+    "category": "bianca",
+    "price": 14,
+    "base": "Mozzarella fior di latte, gorgonzola DOP, noix, confiture de figues",
+    "image": "/images/pizzas/gorgonzola.jpg",
+    "tags": [
+      "vegetarienne"
+    ],
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "quattro-formaggi",
+    "name": "4 Formaggi Bianca",
+    "category": "bianca",
+    "price": 15,
+    "base": "Mozzarella fior di latte, chèvre, gorgonzola DOP, parmesan affiné 24 mois",
+    "note": "5ᵉ fromage au choix (scamorza fumée, taleggio ou reblochon) : +2 €",
+    "image": "/images/pizzas/quattro-formaggi.jpg",
+    "tags": [
+      "vegetarienne"
+    ],
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "raclette",
+    "name": "Raclette aux accents italiens",
+    "category": "bianca",
+    "price": 15,
+    "base": "Mozzarella fior di latte, taleggio DOP de Lombardie, jambon blanc, oignons rouges",
+    "afterBake": "Charcuterie italienne (coppa, bresaola) et pesto de basilic",
+    "image": "/images/pizzas/raclette.jpg",
+    "tags": [],
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "gyros",
+    "name": "Gyros",
+    "category": "monde",
+    "price": 14,
+    "base": "Sauce tomate cuisinée, mozzarella fior di latte, poulet mariné, oignons et poivrons grillés au feu de bois, épices",
+    "note": "Aussi en version Kébab : sauce blanche après cuisson",
+    "tags": [],
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "nicoise",
+    "name": "Niçoise",
+    "category": "monde",
+    "price": 14,
+    "base": "Sauce tomate cuisinée, thon mariné aux herbes de Provence, oignons, poivrons, olives",
+    "afterBake": "Roquette, tomates séchées, pesto de basilic",
+    "note": "Anchois en supplément : +1 €",
+    "tags": [
+      "poisson"
+    ],
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "madrilene",
+    "name": "Madrilène",
+    "category": "monde",
+    "price": 14,
+    "base": "Sauce tomate cuisinée, mozzarella fior di latte, chorizo, oignons et poivrons grillés au feu de bois, épices",
+    "note": "Œuf en supplément : +0,50 €",
+    "tags": [],
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "mexicaine",
+    "name": "Mexicaine",
+    "category": "monde",
+    "price": 14,
+    "base": "Sauce tomate cuisinée, mozzarella fior di latte, filet de poulet mariné aux épices, oignons et poivrons grillés au feu de bois, épices",
+    "note": "Œuf en supplément : +0,50 €",
+    "tags": [
+      "piquante"
+    ],
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "indienne",
+    "name": "Indienne",
+    "category": "monde",
+    "price": 14,
+    "base": "Mozzarella fior di latte, filet de poulet mariné au curry, oignons, crème de coco, épices",
+    "tags": [],
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "norvegienne",
+    "name": "Norvégienne",
+    "category": "monde",
+    "price": 15,
+    "base": "Mozzarella fior di latte, saumon fumé, parmesan DOP, baies roses",
+    "note": "Burrata crémeuse après cuisson : +2 €",
+    "tags": [
+      "poisson"
+    ],
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "fermiere",
+    "name": "Fermière",
+    "category": "monde",
+    "price": 15,
+    "base": "Mozzarella fior di latte, parmesan, poulet mariné aux herbes de Provence, lard, champignons, oignons, œuf, persil frais",
+    "tags": [],
+    "available": true,
+    "featured": false
+  }
+]
