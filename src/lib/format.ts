@@ -61,11 +61,15 @@ export function uniqueId(base: string, taken: Iterable<string>): string {
   return `${slug}-${i}`;
 }
 
-export function mapsUrl(address: {
-  street: string;
-  postalCode: string;
-  city: string;
-}): string {
-  const q = `${address.street}, ${address.postalCode} ${address.city}, France`;
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+type Address = { street: string; postalCode: string; city: string };
+
+/** Liens d'itinéraire : appli Plans sur iPhone, appli de cartes par défaut
+ *  sur Android (geo:), Google Maps dans le navigateur ailleurs. */
+export function directionsUrls(address: Address) {
+  const q = encodeURIComponent(`${address.street}, ${address.postalCode} ${address.city}, France`);
+  return {
+    web: `https://www.google.com/maps/dir/?api=1&destination=${q}`,
+    ios: `https://maps.apple.com/?daddr=${q}&dirflg=d`,
+    android: `geo:0,0?q=${q}`,
+  };
 }

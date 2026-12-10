@@ -12,7 +12,6 @@ import {
 } from "@/components/site/sections";
 import { SiteHeader } from "@/components/site/site-header";
 import { getSiteContent } from "@/lib/content";
-import { mapsUrl } from "@/lib/format";
 import { siteUrl } from "@/lib/site-url";
 
 export default async function HomePage() {
@@ -70,7 +69,7 @@ export default async function HomePage() {
         phone={infos.phone}
         hours={infos.hours}
         closures={infos.closures}
-        mapsHref={mapsUrl(infos.address)}
+        address={infos.address}
       />
       <main>
         <Hero infos={infos} hero={heroPizza} />

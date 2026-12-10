@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Closure, DayHours } from "@/lib/content/schema";
 import { cn, formatPhone, phoneHref } from "@/lib/format";
+import { DirectionsLink } from "./directions-link";
 import { OpenStatus } from "./open-status";
 
 const NAV = [
@@ -57,13 +58,13 @@ export function SiteHeader({
   phone,
   hours,
   closures,
-  mapsHref,
+  address,
 }: {
   name: string;
   phone: string;
   hours: DayHours[];
   closures: Closure[];
-  mapsHref: string;
+  address: { street: string; postalCode: string; city: string };
 }) {
   const scrolled = useSyncExternalStore(
     subscribeScroll,
@@ -195,10 +196,10 @@ export function SiteHeader({
             <Phone className="size-4" aria-hidden />
             Commander · {formatPhone(phone)}
           </a>
-          <a href={mapsHref} target="_blank" rel="noopener noreferrer" className="btn btn-ghost w-full text-base">
+          <DirectionsLink address={address} className="btn btn-ghost w-full text-base">
             <Navigation className="size-4" aria-hidden />
             Itinéraire
-          </a>
+          </DirectionsLink>
         </div>
       </div>
     </>

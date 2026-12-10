@@ -13,7 +13,8 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import type { Carte, Infos, Pizza } from "@/lib/content/schema";
-import { formatPhone, formatPrice, mapsUrl, phoneHref } from "@/lib/format";
+import { formatPhone, formatPrice, phoneHref } from "@/lib/format";
+import { DirectionsLink } from "./directions-link";
 import { slotsLabel, sortWeek, DAY_NAMES } from "@/lib/hours";
 import { FacebookIcon, InstagramIcon } from "./brand-icons";
 import { HoursList } from "./hours-list";
@@ -161,7 +162,7 @@ export function SpecialsSection({ carte }: { carte: Carte }) {
         </p>
       </div>
 
-      <div className="-mx-4 mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-4 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
+      <div className="-mx-4 mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-4 px-4 pb-4 [scrollbar-width:none] sm:mx-0 sm:scroll-px-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
         {carte.specials.map((s) => (
           <article key={s.id} className="reveal w-[78vw] max-w-sm shrink-0 snap-start sm:w-auto sm:max-w-none">
             <div className="relative aspect-[4/5] overflow-hidden rounded-4xl bg-flour">
@@ -340,10 +341,10 @@ export function VisitSection({ infos }: { infos: Infos }) {
               </li>
             </ul>
             <div className="mt-auto flex flex-wrap gap-3 pt-8">
-              <a href={mapsUrl(address)} target="_blank" rel="noopener noreferrer" className="btn btn-basil">
+              <DirectionsLink address={address} className="btn btn-basil">
                 <Navigation className="size-4" aria-hidden />
                 Itinéraire
-              </a>
+              </DirectionsLink>
               <a href={phoneHref(infos.phone)} className="btn btn-ghost">
                 <Phone className="size-4" aria-hidden />
                 Appeler
@@ -436,10 +437,10 @@ export function MobileActionBar({ infos }: { infos: Infos }) {
         <Phone className="size-4" aria-hidden />
         Commander
       </a>
-      <a href={mapsUrl(infos.address)} target="_blank" rel="noopener noreferrer" className="btn btn-ghost flex-1">
+      <DirectionsLink address={infos.address} className="btn btn-ghost flex-1">
         <Navigation className="size-4" aria-hidden />
         Y aller
-      </a>
+      </DirectionsLink>
     </div>
   );
 }
