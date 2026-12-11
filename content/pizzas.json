@@ -62,7 +62,9 @@
     "base": "Crème de pesto de basilic, mozzarella fior di latte, parmesan",
     "afterBake": "Roquette, prosciutto cotto, tomates cerises, burrata entière, éclats de pistache et crème de balsamique",
     "image": "/images/pizzas/genovese.jpg",
-    "tags": [],
+    "tags": [
+      "signature"
+    ],
     "available": true,
     "featured": true,
     "hero": false
